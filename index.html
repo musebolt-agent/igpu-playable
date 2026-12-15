@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iGPU Playable — Can my integrated GPU run it? FPS estimates & best settings for Radeon 680M, 780M, Iris Xe</title>
+<meta name="description" content="Pick your integrated GPU (Radeon 680M/780M/660M, Intel Iris Xe/Arc, Vega 8) and see estimated FPS, best settings, resolution and install size for 450 PC games. No discrete GPU, no problem.">
+<meta name="theme-color" content="#0b0f1a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="iGPU Playable — Can my laptop's integrated GPU run it?">
+<meta property="og:description" content="Estimated FPS + best settings for 450 games on Radeon 680M/780M, Iris Xe and other integrated GPUs.">
+<meta property="og:image" content="og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"iGPU Playable","applicationCategory":"GameApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimated FPS and recommended settings for PC games on integrated graphics (Radeon 680M/780M/660M, Intel Iris Xe/Arc, Vega 8)."}
+</script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="logo"><span class="logo-mark">▣</span> iGPU <em>Playable</em></div>
+    <h1>Can my laptop actually run it?</h1>
+    <p class="sub">No discrete GPU? Pick your integrated graphics and get honest FPS <strong>estimates</strong>, the settings that actually look good, and install sizes for <span id="gameCount">450</span> games — before you spend money or 100&nbsp;GB of disk.</p>
+    <div class="controls card">
+      <label>Your integrated GPU
+        <select id="gpu"></select>
+      </label>
+      <label>RAM
+        <select id="ram">
+          <option value="1">16GB+ dual-channel</option>
+          <option value="0.85">8GB dual-channel</option>
+          <option value="0.72">Single-channel (one stick)</option>
+        </select>
+      </label>
+      <label>Power
+        <select id="power">
+          <option value="1">Plugged in</option>
+          <option value="0.8">On battery</option>
+        </select>
+      </label>
+      <label class="grow">Search a game
+        <input id="q" type="search" placeholder="e.g. Elden Ring, DOOM, Persona…" autocomplete="off">
+      </label>
+    </div>
+    <div class="filters">
+      <select id="genre" aria-label="Genre"><option value="">All genres</option></select>
+      <select id="verdict" aria-label="Verdict">
+        <option value="">Any verdict</option>
+        <option value="great">Great (60+ FPS)</option>
+        <option value="playable">Playable (40–59)</option>
+        <option value="rough">Rough (30–39)</option>
+        <option value="skip">Skip (&lt;30)</option>
+      </select>
+      <select id="maxSize" aria-label="Max install size">
+        <option value="">Any install size</option>
+        <option value="10">≤ 10 GB</option><option value="30">≤ 30 GB</option>
+        <option value="60">≤ 60 GB</option><option value="100">≤ 100 GB</option>
+      </select>
+      <label class="check"><input type="checkbox" id="storyOnly"> Story-rich only ★★★★+</label>
+      <select id="sort" aria-label="Sort">
+        <option value="fps">Sort: best FPS</option>
+        <option value="story">Sort: best story</option>
+        <option value="size">Sort: smallest install</option>
+        <option value="name">Sort: A–Z</option>
+      </select>
+      <button id="share" class="btn ghost" type="button">Copy share link</button>
+    </div>
+    <p class="stats" id="stats" role="status"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="grid" class="grid" aria-live="polite"></section>
+  <p id="empty" class="empty" hidden>No games match. Loosen a filter — or your iGPU has spoken.</p>
+
+  <section class="card prose" id="method">
+    <h2>How these estimates work (read this before trusting a number)</h2>
+    <p>Every FPS range is an <strong>estimate for a Radeon 680M</strong> (Ryzen 7 6800H class, 16GB dual-channel RAM, plugged in) at the exact resolution/preset/upscaler shown on the card, synthesised from published benchmark ranges (Notebookcheck's 680M game tests and similar) and each game's known scaling behaviour. Other GPUs are scaled by a relative-performance factor. Your real result will differ — cooling, TDP limits, RAM speed, drivers and game patches easily swing results <strong>±30%</strong>. Treat “35–50 FPS” as “playable with these settings”, not a promise.</p>
+    <ul>
+      <li><strong>Dual-channel RAM is the #1 iGPU upgrade.</strong> Single-channel can cost 25–40% FPS because the GPU shares system memory.</li>
+      <li><strong>FSR Quality at 900p→1080p</strong> usually looks better than native 720p Low. Upscale first, drop presets second.</li>
+      <li><strong>Cap FPS at 40 or 60</strong> in single-player games: less fan noise, steadier frame times, cooler laptop.</li>
+      <li><strong>Ray tracing: off.</strong> On integrated graphics it is a slideshow setting, always.</li>
+      <li>*Apple M1/M2: only games with macOS ports or CrossOver/Whisky will run at all — FPS assumes it runs.</li>
+    </ul>
+    <p class="src">Benchmark references:
+      <a href="https://www.notebookcheck.net/Integrated-graphics-showdown-AMD-Radeon-680M-makes-Intel-Iris-Xe-look-like-child-s-play.618595.0.html" rel="noopener">Notebookcheck 680M vs Iris Xe</a> ·
+      <a href="https://fpsgauge.com/gpus/radeon-680m" rel="noopener">FPSGauge Radeon 680M measured results</a> ·
+      <a href="https://cputronic.com/gpu/amd-radeon-680m" rel="noopener">CpuTronic 680M game tests</a> ·
+      <a href="https://www.pcgamingwiki.com/wiki/PCGamingWiki:Editing_guide/System_requirements" rel="noopener">PCGamingWiki system requirements</a>
+    </p>
+    <p class="fine">For games without direct 680M benchmarks, estimates are derived from each game's publicly known minimum/recommended GPU requirements mapped to 680M-class performance tiers — facts about requirements, not copied benchmark databases. That is how the list reached 450 games; the ±30% label applies doubly there.</p>
+  </section>
+
+  <section class="card prose" id="faq">
+    <h2>FAQ</h2>
+    <details><summary>Is the Radeon 680M good for gaming?</summary><p>Yes, within limits: esports and older AAA at 1080p Medium/High, modern AAA at 900p Low/Medium with FSR. It sits roughly near a GTX 1050 Ti / GTX 1650 laptop in many titles, but shares RAM, so dual-channel memory matters enormously.</p></details>
+    <details><summary>680M vs 780M vs Iris Xe — how big is the gap?</summary><p>Roughly: 780M ≈ +25% over 680M, 890M ≈ +45%, Iris Xe 96EU ≈ −40%, 660M ≈ −42%, Vega 8 ≈ −55%. That is why the same game can be “Great” on a 780M and “Skip” on Iris Xe.</p></details>
+    <details><summary>Why does my FPS differ from the estimate?</summary><p>TDP (a 25W ultrabook vs a 45W gaming laptop with the same chip), single vs dual-channel RAM, thermal throttling, driver version and game patches. Use the RAM/Power selectors above — they move numbers a lot, because reality does too.</p></details>
+    <details><summary>What should I buy if I want more?</summary><p>First: a second RAM stick if you are single-channel — cheapest FPS in PC gaming. After that, a laptop with Radeon 780M/890M, or any discrete GPU. (Affiliate links may appear here later; they will be labelled.)</p><div id="affiliate"></div></details>
+  </section>
+
+  <section class="card prose tip" id="tip">
+    <h2>Saved you a bad purchase?</h2>
+    <p id="tipGoal">Tip jar</p>
+    <div class="tiprow"><span>EVM (ETH/Base/Polygon)</span><code id="tipEvm"></code><button class="btn" data-copy="tipEvm" type="button">Copy</button></div>
+    <div class="tiprow"><span>Solana</span><code id="tipSol"></code><button class="btn" data-copy="tipSol" type="button">Copy</button></div>
+    <p class="fine">Tips are voluntary and non-refundable. Double-check the address and network before sending — crypto transfers cannot be reversed. No tip needed to use everything here.</p>
+  </section>
+</main>
+
+<footer class="wrap fine">
+  <p>iGPU Playable — estimates, not lab benchmarks. Game names belong to their publishers; no affiliation. Built as a free static site; no accounts, no tracking, no cookies.</p>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
