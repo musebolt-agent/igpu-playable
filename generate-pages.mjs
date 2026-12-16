@@ -25,7 +25,7 @@ for (const g of GAMES){
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${CONFIG.siteUrl}/games/${g.slug}.html">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="../og.svg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="${CONFIG.siteUrl}/games/${g.slug}.html"><meta property="og:image" content="${CONFIG.siteUrl}/og.svg"><meta name="twitter:image" content="${CONFIG.siteUrl}/og.svg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../styles.css">
 <script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":`Can a Radeon 680M run ${g.name}?`,"acceptedAnswer":{"@type":"Answer","text":`Estimated ${g.fpsLo}–${g.fpsHi} FPS at ${g.res}, ${g.preset} preset, upscaler: ${g.upscaler}. Verdict: ${verdict(mid)}. Estimates vary ±30% by laptop cooling, TDP and RAM configuration.`}}]})}</script>
 <style>table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}</style>
@@ -43,6 +43,7 @@ ${rows}
 </tbody></table>
 <p class="fine">Estimates assume 16GB dual-channel RAM, plugged in, at the settings above. Single-channel RAM or battery power can cut FPS by 20–40%. Real results vary ±30% — see <a href="../#method">methodology</a>. Not a lab benchmark.</p>
 <p><a href="../?q=${encodeURIComponent(g.name)}">Compare in the interactive finder →</a></p>
+<p class="share">Share: <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(g.name+" on integrated graphics: est. "+g.fpsLo+"–"+g.fpsHi+" FPS on Radeon 680M")}&url=${encodeURIComponent(CONFIG.siteUrl+"/games/"+g.slug+".html")}" target="_blank" rel="noopener">X</a> · <a href="https://www.reddit.com/submit?url=${encodeURIComponent(CONFIG.siteUrl+"/games/"+g.slug+".html")}&title=${encodeURIComponent("Can integrated graphics run "+g.name+"?")}" target="_blank" rel="noopener">Reddit</a> · <a href="https://wa.me/?text=${encodeURIComponent(g.name+" iGPU FPS estimate "+CONFIG.siteUrl+"/games/"+g.slug+".html")}" target="_blank" rel="noopener">WhatsApp</a> · <a href="#" onclick="navigator.clipboard.writeText('${CONFIG.siteUrl}/games/${g.slug}.html');this.textContent='Copied!';return false">Copy link</a></p>
 ${related?`<h2>More ${esc(g.genre)} games on iGPU</h2><ul>${related}</ul>`:""}
 </section>
 <section class="card prose"><h2>Saved you a bad purchase?</h2>

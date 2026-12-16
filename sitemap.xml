@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://igpu-playable.pages.dev/</loc></url>
+  <url><loc>https://igpu-playable.pages.dev/gpu/radeon-680m.html</loc></url>
+  <url><loc>https://igpu-playable.pages.dev/gpu/radeon-780m.html</loc></url>
+  <url><loc>https://igpu-playable.pages.dev/gpu/radeon-890m.html</loc></url>
+  <url><loc>https://igpu-playable.pages.dev/gpu/radeon-660m.html</loc></url>
+  <url><loc>https://igpu-playable.pages.dev/gpu/intel-iris-xe.html</loc></url>
+  <url><loc>https://igpu-playable.pages.dev/gpu/intel-arc.html</loc></url>
+  <url><loc>https://igpu-playable.pages.dev/gpu/radeon-vega-8.html</loc></url>
+  <url><loc>https://igpu-playable.pages.dev/gpu/intel-uhd.html</loc></url>
+  <url><loc>https://igpu-playable.pages.dev/low-end-pc-games.html</loc></url>
+  <url><loc>https://igpu-playable.pages.dev/best-story-games-igpu.html</loc></url>
+  <url><loc>https://igpu-playable.pages.dev/esports-games-igpu.html</loc></url>
+  <url><loc>https://igpu-playable.pages.dev/games-under-10gb.html</loc></url>
   <url><loc>https://igpu-playable.pages.dev/games/doom-eternal.html</loc></url>
   <url><loc>https://igpu-playable.pages.dev/games/doom-2016.html</loc></url>
   <url><loc>https://igpu-playable.pages.dev/games/halo-the-master-chief-collection.html</loc></url>
