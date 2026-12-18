@@ -463,4 +463,5 @@
   <url><loc>https://igpu-playable.pages.dev/games/slay-the-spire.html</loc></url>
   <url><loc>https://igpu-playable.pages.dev/games/risk-of-rain-2.html</loc></url>
   <url><loc>https://igpu-playable.pages.dev/games/brotato.html</loc></url>
+  <url><loc>https://igpu-playable.pages.dev/tradelens/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
 </urlset>
