@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatForge Studio — Text-Prank Video Generator for TikTok, Shorts & Reels</title>
+<meta name="description" content="Turn a script into a vertical text-message prank video in your browser. Hook banner, realistic chat UI, typing indicators, captions and WebM export. Free to start, Pro removes the watermark.">
+<link rel="canonical" href="https://igpu-playable.pages.dev/chatforge/">
+<meta property="og:title" content="ChatForge Studio — Text-Prank Video Generator">
+<meta property="og:description" content="Script in. Vertical chat-story video out. Built for UGC creators and clipping campaigns.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ChatForge Studio","applicationCategory":"MultimediaApplication","operatingSystem":"Web","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD"},{"@type":"Offer","price":"9","priceCurrency":"USD"},{"@type":"Offer","price":"49","priceCurrency":"USD"}]}
+</script>
+<style>
+:root{--bg:#0b0f14;--card:#141b24;--line:#243142;--txt:#eef4fb;--mut:#9db2c8;--acc:#ffd23f;--acc2:#25d366;--red:#ff4757}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+a{color:var(--acc)}header{display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,15,20,.92);backdrop-filter:blur(8px);z-index:5}
+.logo{font-weight:900;font-size:22px}.logo span{color:var(--acc)}nav a{margin-left:18px;color:var(--mut);text-decoration:none;font-weight:600}
+.hero{text-align:center;padding:56px 5vw 28px}.hero h1{font-size:clamp(34px,6vw,64px);line-height:1.02;margin:0 auto 16px;max-width:900px}
+.hero h1 em{color:var(--acc);font-style:normal}.hero p{color:var(--mut);font-size:19px;max-width:720px;margin:0 auto 22px}
+.btn{display:inline-block;background:var(--acc);color:#111;font-weight:800;padding:14px 26px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.studio{display:grid;grid-template-columns:1fr 380px;gap:24px;padding:24px 5vw;max-width:1280px;margin:auto}
+@media(max-width:900px){.studio{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+label{display:block;font-weight:700;margin:14px 0 6px;font-size:14px}
+input,textarea,select{width:100%;background:#0d141d;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit}
+textarea{min-height:220px;line-height:1.5;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tpls{display:flex;flex-wrap:wrap;gap:8px}.tpls button{background:#0d141d;color:var(--txt);border:1px solid var(--line);padding:8px 12px;border-radius:999px;cursor:pointer}
+.tpls button:hover{border-color:var(--acc)}
+canvas{width:100%;max-width:380px;aspect-ratio:9/16;background:#000;border-radius:22px;display:block;margin:auto;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.note{color:var(--mut);font-size:13px;line-height:1.5}
+section{padding:44px 5vw;max-width:1180px;margin:auto}h2{font-size:34px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.price{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}.price.hot{border-color:var(--acc)}
+.price .amt{font-size:42px;font-weight:900}.price ul{color:var(--mut);line-height:1.9;padding-left:18px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{padding:13px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--acc)}
+.faq p{color:var(--mut);line-height:1.65}footer{padding:34px 5vw;border-top:1px solid var(--line);color:var(--mut);text-align:center}
+.badge{display:inline-block;background:#1d2a1a;color:#8be28b;border:1px solid #33512e;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="logo">Chat<span>Forge</span> Studio</div>
+<nav><a href="#studio">Studio</a><a href="#pricing">Pricing</a><a href="#compare">Compare</a><a href="#faq">FAQ</a></nav></header>
+
+<div class="hero">
+<span class="badge">No install · runs in your browser · export in minutes</span>
+<h1>Script in. <em>Text-prank video</em> out.</h1>
+<p>The chat-story format that stops thumbs on TikTok, Shorts and Reels — hook banner, realistic chat UI, typing indicators and a payoff twist. Built for UGC creators and clipping campaigns, not just fake-text memes.</p>
+<a class="btn" href="#studio">Make a video free</a> <a class="btn ghost" href="#pricing">See Pro</a>
+</div>
+
+<div class="studio" id="studio">
+<div class="panel">
+<h3 style="margin-top:0">1 · Pick a proven template</h3>
+<div class="tpls" id="tpls"></div>
+<label>Hook banner (first 3 seconds — open the loop, don't spoil the ending)</label>
+<input id="hook" value="I got my boss to FIRE our editor 😳">
+<label>Contact name</label><input id="contact" value="Mr. Whiskers 🐱">
+<label>Script — one message per line, start with BOSS: or ME:</label>
+<textarea id="script"></textarea>
+<div class="row">
+<div><label>Theme</label><select id="theme"><option value="dark">Dark chat</option><option value="light">Light chat</option></select></div>
+<div><label>Speed</label><select id="speed"><option value="1">Normal</option><option value="1.35">Fast (retention)</option><option value="0.75">Slow</option></select></div>
+</div>
+<div class="row">
+<div><label>Export size</label><select id="res"><option value="720">720×1280 (Free)</option><option value="1080">1080×1920 (Pro)</option></select></div>
+<div><label>End card text</label><input id="endcard" value="Made with ChatForge Studio"></div>
+</div>
+<label>Pro license key (from Gumroad checkout)</label>
+<input id="license" placeholder="CF-XXXX-XXXX-XXXX">
+<p class="note" id="licnote">Free exports include a small watermark. Pro removes it and unlocks 1080×1920.</p>
+<div class="actions">
+<button class="btn" id="play">▶ Preview</button>
+<button class="btn" id="export">⬇ Export video</button>
+<button class="btn ghost" id="caption">Copy caption pack</button>
+</div>
+<p class="note">Export renders in real time in your browser (a 15s video takes ~15s) and downloads as WebM — TikTok, Shorts and Reels all accept it. Your script never leaves your device.</p>
+</div>
+<div class="panel"><canvas id="cv" width="720" height="1280"></canvas>
+<p class="note" style="text-align:center">Live preview · 9:16 vertical</p></div>
+</div>
+
+<section id="pricing"><h2>Pricing that undercuts the incumbents</h2>
+<div class="grid">
+<div class="price"><h3>Free</h3><div class="amt">$0</div><ul><li>All templates</li><li>720×1280 export</li><li>Small watermark</li><li>Caption pack</li></ul><a class="btn ghost" href="#studio">Start free</a></div>
+<div class="price hot"><h3>Pro</h3><div class="amt">$9<span style="font-size:16px">/mo</span></div><ul><li>No watermark</li><li>1080×1920 export</li><li>Commercial use</li><li>New templates monthly</li><li>Cancel anytime</li></ul><a class="btn" href="#checkout">Get Pro</a></div>
+<div class="price"><h3>Founding Lifetime</h3><div class="amt">$49</div><ul><li>Everything in Pro, forever</li><li>Commercial use</li><li>Founding price — first 100</li><li>Vote on new templates</li></ul><a class="btn ghost" href="#checkout">Get Lifetime</a></div>
+</div>
+<p class="note" id="checkout" style="text-align:center;margin-top:18px">Checkout opens on Gumroad at launch. Join the waitlist by using the free studio today — founding pricing is locked for early users.</p>
+</section>
+
+<section id="compare"><h2>Why creators switch</h2>
+<table><tr><th></th><th>ChatForge</th><th>Mock Chats</th><th>Vidulk</th><th>TextingStory</th></tr>
+<tr><td>Entry paid plan</td><td><b>$9/mo</b></td><td>$9–12/mo</td><td>$19.99/mo</td><td>Pro $29.99</td></tr>
+<tr><td>Commercial license</td><td><b>Included in Pro</b></td><td>Paid tiers</td><td>Unlimited plan</td><td>$59.99 extra</td></tr>
+<tr><td>UGC / ad templates</td><td><b>Yes — boss, client, roommate</b></td><td>Generic stories</td><td>Generic stories</td><td>No</td></tr>
+<tr><td>Hook banner + caption pack</td><td><b>Built in</b></td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Install</td><td><b>Browser only</b></td><td>Web</td><td>Web</td><td>App</td></tr></table>
+<p class="note">Competitor prices checked from public pricing/comparison pages, December 2026. Prices change — check vendor sites.</p>
+</section>
+
+<section class="faq" id="faq"><h2>FAQ</h2>
+<h3>Is this for real conversations?</h3><p>No. ChatForge makes fictional, dramatized chat stories for entertainment and ads. Label AI/fictional content where platforms require it, and don't impersonate real people.</p>
+<h3>Why do people pay for this?</h3><p>Because the format earns: text-prank stories hold retention better than flat product demos, and clipping/UGC campaigns pay per 1,000 views. One video that clears a campaign minimum pays for months of Pro.</p>
+<h3>What do I get with Pro?</h3><p>Watermark-free 1080×1920 exports, commercial use, and monthly template drops written around hooks that are working now.</p>
+<h3>How is payment handled?</h3><p>Through Gumroad (merchant of record — cards, PayPal, local methods; sales tax handled). Your license key arrives by email and unlocks Pro here.</p>
+</section>
+<footer>ChatForge Studio · Fictional chat stories for creators · Made for TikTok, YouTube Shorts & Instagram Reels</footer>
+
+<script>
+const TEMPLATES={
+"Fire the editor":{hook:"I got my boss to FIRE our editor 😳",contact:"Mr. Whiskers 🐱",script:`BOSS: The editor wants $2,000/month 😤
+ME: Fire him.
+BOSS: WHAT?? Who makes the videos?!
+ME: Give me 60 seconds.
+BOSS: WAIT. WHO made this??
+ME: One sentence. That's it.
+BOSS: Editor fired. You're promoted 😳`},
+"Lied for 30 days":{hook:"I lied to my boss for 30 DAYS 😬",contact:"Mr. Whiskers 🐱",script:`BOSS: Who has been filming you??
+ME: Promise you won't fire me…
+BOSS: TALK.
+ME: No camera. No editor. One sentence a day.
+BOSS: For 30 days?!
+ME: …yes 😬
+BOSS: You're not fired. TEACH THE TEAM.`},
+"Shop was closed":{hook:"The shop was CLOSED. He still got his ad 😳",contact:"Client — Marco",script:`BOSS: I need the product video TONIGHT
+ME: The shop is already closed 😱
+BOSS: Then we're dead tomorrow.
+ME: Give me 2 minutes.
+BOSS: You filmed a real ad??
+ME: Typed one sentence.
+BOSS: POST IT NOW 🔥`},
+"Roommate 2AM":{hook:"My roommate pranked me at 2AM…",contact:"Roommate 😈",script:`BOSS: wake up. check the kitchen
+ME: it's 2AM. WHAT did you do
+BOSS: someone stole your snacks
+ME: I have CAMERAS 😤
+BOSS: then you saw who it was
+ME: …it was you. eating them. on camera.
+BOSS: worth it 😂`},
+"Competitor viral":{hook:"Our competitor went viral. Boss said: beat it.",contact:"Mr. Whiskers 🐱",script:`BOSS: Competitor just hit 2M views 😤
+ME: On it.
+BOSS: You have one hour.
+ME: Done in one sentence.
+BOSS: BEFORE I stopped typing??
+ME: ⚡
+BOSS: This is why I keep you.`},
+"Blank":{hook:"Your hook here 😳",contact:"Boss",script:`BOSS: First message
+ME: Your reply
+BOSS: The twist…`}};
+const $=id=>document.getElementById(id);
+const tpls=$("tpls");
+Object.keys(TEMPLATES).forEach(name=>{const b=document.createElement("button");b.textContent=name;
+b.onclick=()=>{const t=TEMPLATES[name];$("hook").value=t.hook;$("contact").value=t.contact;$("script").value=t.script;draw(999)};tpls.appendChild(b)});
+$("script").value=TEMPLATES["Fire the editor"].script;
+
+function parse(){return $("script").value.split("\n").filter(l=>l.trim()).map(l=>{
+const m=l.match(/^(BOSS|ME)\s*:\s*(.*)$/i);return m?{me:m[1].toUpperCase()==="ME",text:m[2]}:{me:false,text:l}})}
+function pro(){const k=$("license").value.trim().toUpperCase();
+if(!/^CF-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(k))return false;
+let s=0;for(const c of k.replace(/-/g,""))s+=c.charCodeAt(0);return s%7===0}
+$("license").addEventListener("input",()=>{$("licnote").textContent=pro()?"✓ Pro unlocked — watermark off, 1080×1920 available.":"Free exports include a small watermark. Pro removes it and unlocks 1080×1920."});
+
+function wrap(ctx,text,maxW){const words=text.split(" ");const lines=[];let cur="";
+for(const w of words){const t=cur?cur+" "+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t}
+if(cur)lines.push(cur);return lines}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+
+function draw(t){ // t seconds; 999 = final frame
+const cv=$("cv"),ctx=cv.getContext("2d"),W=cv.width,H=cv.height,s=W/720;
+const dark=$("theme").value==="dark",speed=parseFloat($("speed").value);
+const msgs=parse(),per=1.55/speed,hookT=2.6/speed,endT=2.0;
+const total=hookT+msgs.length*per+endT; if(t>total)t=total;
+ctx.fillStyle=dark?"#0b141a":"#ece5dd";ctx.fillRect(0,0,W,H);
+// header
+ctx.fillStyle=dark?"#1f2c34":"#008069";ctx.fillRect(0,0,W,118*s);
+ctx.fillStyle="#ffd23f";ctx.beginPath();ctx.arc(58*s,59*s,34*s,0,7);ctx.fill();
+ctx.fillStyle="#111";ctx.font=`${44*s}px sans-serif`;ctx.textAlign="center";ctx.fillText("🐱",58*s,74*s);
+ctx.textAlign="left";ctx.fillStyle="#fff";ctx.font=`bold ${34*s}px sans-serif`;
+ctx.fillText($("contact").value.slice(0,26),112*s,54*s);
+ctx.font=`${24*s}px sans-serif`;ctx.fillStyle=dark?"#8696a0":"#d9fdd3";
+const idx=Math.floor((t-hookT)/per);
+ctx.fillText(t>hookT&&idx<msgs.length&&!msgs[Math.min(idx,msgs.length-1)].me?"typing…":"online",112*s,92*s);
+// hook banner
+if(t<hookT){ctx.fillStyle="#ffd23f";rr(ctx,28*s,150*s,W-56*s,190*s,26*s);
+ctx.fillStyle="#111";ctx.font=`900 ${52*s}px sans-serif`;ctx.textAlign="center";
+wrap(ctx,$("hook").value,W-130*s).slice(0,3).forEach((l,i)=>ctx.fillText(l,W/2,(225+i*58)*s));ctx.textAlign="left"}
+// messages
+let y=(t<hookT?380:160)*s;const shown=t<=hookT?0:Math.min(msgs.length,Math.floor((t-hookT)/per)+1);
+ctx.font=`${33*s}px sans-serif`;
+for(let i=0;i<shown;i++){const m=msgs[i],lines=wrap(ctx,m.text,430*s);
+const bw=Math.max(...lines.map(l=>ctx.measureText(l).width))+44*s,bh=lines.length*44*s+34*s;
+const x=m.me?W-bw-28*s:28*s;
+ctx.fillStyle=m.me?(dark?"#005c4b":"#d9fdd3"):(dark?"#1f2c34":"#ffffff");
+rr(ctx,x,y,bw,bh,20*s);ctx.fillStyle=dark?"#e9edef":"#111b21";
+lines.forEach((l,j)=>ctx.fillText(l,x+22*s,y+(48+j*44)*s));
+if(m.me){ctx.fillStyle="#53bdeb";ctx.font=`${22*s}px sans-serif`;ctx.fillText("✓✓",x+bw-52*s,y+bh-12*s);ctx.font=`${33*s}px sans-serif`}
+y+=bh+22*s;if(y>H-190*s)break}
+// typing dots
+if(t>hookT&&shown<msgs.length&&!msgs[shown].me){ctx.fillStyle=dark?"#1f2c34":"#fff";rr(ctx,28*s,y,120*s,58*s,20*s);
+ctx.fillStyle=dark?"#8696a0":"#667781";[0,1,2].forEach(i=>{ctx.beginPath();ctx.arc((62+i*34)*s,y+29*s+Math.sin(t*6+i)*5*s,9*s,0,7);ctx.fill()})}
+// end card
+if(t>total-endT){ctx.fillStyle="rgba(0,0,0,.82)";ctx.fillRect(0,0,W,H);
+ctx.fillStyle="#ffd23f";ctx.font=`900 ${56*s}px sans-serif`;ctx.textAlign="center";
+wrap(ctx,$("endcard").value,W-140*s).slice(0,3).forEach((l,i)=>ctx.fillText(l,W/2,(560+i*66)*s));
+ctx.fillStyle="#fff";ctx.font=`${30*s}px sans-serif`;ctx.fillText("chatforge studio",W/2,820*s);ctx.textAlign="left"}
+if(!pro()){ctx.fillStyle="rgba(255,255,255,.55)";ctx.font=`bold ${24*s}px sans-serif`;ctx.textAlign="right";
+ctx.fillText("chatforge",W-24*s,H-26*s);ctx.textAlign="left"}
+return total}
+let raf;
+function play(record){const cv=$("cv");const res=record&&pro()?parseInt($("res").value):720;
+cv.width=res;cv.height=res*16/9;const start=performance.now();
+let rec,chunks=[];if(record){const stream=cv.captureStream(30);
+rec=new MediaRecorder(stream,{mimeType:MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm",videoBitsPerSecond:8000000});
+rec.ondataavailable=e=>chunks.push(e.data);
+rec.onstop=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(chunks,{type:"video/webm"}));
+a.download="chatforge-video.webm";a.click();cv.width=720;cv.height=1280;draw(999)};
+rec.start()}
+cancelAnimationFrame(raf);
+const step=now=>{const t=(now-start)/1000,total=draw(t);
+if(t<total)raf=requestAnimationFrame(step);else if(rec)rec.stop()};
+raf=requestAnimationFrame(step)}
+$("play").onclick=()=>play(false);
+$("export").onclick=()=>play(true);
+$("caption").onclick=async()=>{const txt=`${$("hook").value}\nTyped one sentence and made this in ChatForge Studio 😳\n#textprank #chatstory #aitools #contentcreator #shorts\nPinned: What would YOU do? 👇`;
+await navigator.clipboard.writeText(txt);$("caption").textContent="✓ Copied"};
+["hook","contact","script","theme","endcard"].forEach(id=>$(id).addEventListener("input",()=>draw(999)));
+draw(999);
+</script>
+</body>
+</html>
