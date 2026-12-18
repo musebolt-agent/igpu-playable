@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://igpu-playable.pages.dev/rigmath/sitemap.xml

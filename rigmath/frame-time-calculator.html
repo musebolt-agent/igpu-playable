@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FPS to Frame Time Calculator | RigMath</title>
+<meta name="description" content="Convert FPS to milliseconds per frame and see what your refresh rate can actually display.">
+<link rel="canonical" href="https://igpu-playable.pages.dev/rigmath/frame-time-calculator.html">
+<meta property="og:title" content="FPS to Frame Time Calculator | RigMath">
+<meta property="og:description" content="Convert FPS to milliseconds per frame and see what your refresh rate can actually display.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is frame time more important than FPS?", "acceptedAnswer": {"@type": "Answer", "text": "For smoothness, yes. Even frame times feel smooth; spiky frame times stutter even at high average FPS."}}, {"@type": "Question", "name": "What FPS do I need for a 144Hz monitor?", "acceptedAnswer": {"@type": "Answer", "text": "144 FPS to fully feed it, but variable refresh (FreeSync/G-Sync) keeps lower frame rates smooth too."}}]}</script></head>
+<body><header><a class=logo href="./">Rig<span>Math</span></a>
+<nav><a href="./">All tools</a><a href="https://igpu-playable.pages.dev/">iGPU Playable</a><a href="#tip">Tip jar</a></nav></header>
+<main><h1>🎞️ FPS to Frame Time Calculator</h1><p class=sub>Convert FPS to milliseconds per frame and see what your refresh rate can actually display.</p><section class=card>
+<label>Frames per second</label><input id=fps type=number value=144 min=1>
+<div class=result id=out></div>
+<p>30 FPS = 33.3 ms, 60 = 16.7 ms, 120 = 8.3 ms, 240 = 4.2 ms. The jump from 60 to 120 halves frame time; 240 to 360 barely moves it. That is why high-refresh gains feel smaller each step.</p>
+<script>
+function calc(){let ms=1000/ +fps.value;
+out.innerHTML=`<b>${ms.toFixed(2)} ms</b> per frame`}
+fps.oninput=calc;calc();
+</script></section><h2>Questions</h2><h3>Is frame time more important than FPS?</h3><p>For smoothness, yes. Even frame times feel smooth; spiky frame times stutter even at high average FPS.</p><h3>What FPS do I need for a 144Hz monitor?</h3><p>144 FPS to fully feed it, but variable refresh (FreeSync/G-Sync) keeps lower frame rates smooth too.</p><h2>More tools</h2><div class=grid><a class="card tool" href="psu-calculator.html"><h3>⚡ PSU Wattage Calculator</h3></a><a class="card tool" href="bottleneck-calculator.html"><h3>🧩 Bottleneck Calculator</h3></a><a class="card tool" href="sensitivity-converter.html"><h3>🎯 Mouse Sensitivity Converter</h3></a><a class="card tool" href="download-time-calculator.html"><h3>⬇️ Game Download Time Calculator</h3></a><a class="card tool" href="monitor-ppi-calculator.html"><h3>🖥️ Monitor PPI Calculator</h3></a><a class="card tool" href="pc-electricity-cost.html"><h3>🔌 PC Electricity Cost Calculator</h3></a><a class="card tool" href="fov-calculator.html"><h3>👁️ FOV Calculator</h3></a></div>
+<section class="card" id="tip" style="margin-top:32px"><h2>Tip jar</h2>
+<p>Free forever, no accounts, no tracking. Tips help keep the tools updated.</p>
+<p>EVM (ETH/Base/Polygon)</p><code>0xcD084896b867491C4099759044455B6613CadA8b</code>
+<p>Solana</p><code>F8seJkvW3dqkpWifqEb4uwh1kQfpQwKeQMAsBHuakVvt</code>
+<p class=fine>Voluntary and non-refundable. Double-check address and network — crypto transfers cannot be reversed.</p></section>
+</main><footer>RigMath — free PC calculators. Estimates only; check manufacturer specs before buying parts.
+Sister site: <a href="https://igpu-playable.pages.dev/">iGPU Playable</a> — what runs on integrated graphics.</footer>
+</body></html>

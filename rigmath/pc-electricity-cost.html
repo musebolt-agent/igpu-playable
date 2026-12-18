@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PC Electricity Cost Calculator | RigMath</title>
+<meta name="description" content="What does your gaming PC cost to run per day, month and year? Watts × hours × your electricity price.">
+<link rel="canonical" href="https://igpu-playable.pages.dev/rigmath/pc-electricity-cost.html">
+<meta property="og:title" content="PC Electricity Cost Calculator | RigMath">
+<meta property="og:description" content="What does your gaming PC cost to run per day, month and year? Watts × hours × your electricity price.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does a bigger PSU use more electricity?", "acceptedAnswer": {"@type": "Answer", "text": "No. The PSU draws what the components need, plus small conversion losses. Efficiency rating matters more than wattage."}}, {"@type": "Question", "name": "How do I measure real watts?", "acceptedAnswer": {"@type": "Answer", "text": "A plug-in power meter is the honest way. Software estimates cover components, not the whole system."}}]}</script></head>
+<body><header><a class=logo href="./">Rig<span>Math</span></a>
+<nav><a href="./">All tools</a><a href="https://igpu-playable.pages.dev/">iGPU Playable</a><a href="#tip">Tip jar</a></nav></header>
+<main><h1>🔌 PC Electricity Cost Calculator</h1><p class=sub>What does your gaming PC cost to run per day, month and year? Watts × hours × your electricity price.</p><section class=card>
+<label>Average power while gaming (watts)</label><input id=w type=number value=350>
+<label>Hours per day</label><input id=h type=number value=4 step=0.5>
+<label>Electricity price (per kWh, your currency)</label><input id=p type=number value=0.30 step=0.01>
+<div class=result id=out></div>
+<p>Typical draws: integrated-graphics laptop 40–80W, mid gaming PC 300–450W, flagship rig 600W+. Idle desktop is usually 50–90W, so leaving a PC on 24/7 often costs more than gaming on it.</p>
+<script>
+function calc(){let kwh=+w.value/1000* +h.value;let d=kwh* +p.value;
+out.innerHTML=`<b>${d.toFixed(2)}</b> per day · ${(d*30).toFixed(2)} per month · ${(d*365).toFixed(2)} per year<br>${kwh.toFixed(2)} kWh/day`}
+document.querySelectorAll('input').forEach(e=>e.oninput=calc);calc();
+</script></section><h2>Questions</h2><h3>Does a bigger PSU use more electricity?</h3><p>No. The PSU draws what the components need, plus small conversion losses. Efficiency rating matters more than wattage.</p><h3>How do I measure real watts?</h3><p>A plug-in power meter is the honest way. Software estimates cover components, not the whole system.</p><h2>More tools</h2><div class=grid><a class="card tool" href="psu-calculator.html"><h3>⚡ PSU Wattage Calculator</h3></a><a class="card tool" href="bottleneck-calculator.html"><h3>🧩 Bottleneck Calculator</h3></a><a class="card tool" href="sensitivity-converter.html"><h3>🎯 Mouse Sensitivity Converter</h3></a><a class="card tool" href="download-time-calculator.html"><h3>⬇️ Game Download Time Calculator</h3></a><a class="card tool" href="monitor-ppi-calculator.html"><h3>🖥️ Monitor PPI Calculator</h3></a><a class="card tool" href="fov-calculator.html"><h3>👁️ FOV Calculator</h3></a><a class="card tool" href="frame-time-calculator.html"><h3>🎞️ FPS to Frame Time Calculator</h3></a></div>
+<section class="card" id="tip" style="margin-top:32px"><h2>Tip jar</h2>
+<p>Free forever, no accounts, no tracking. Tips help keep the tools updated.</p>
+<p>EVM (ETH/Base/Polygon)</p><code>0xcD084896b867491C4099759044455B6613CadA8b</code>
+<p>Solana</p><code>F8seJkvW3dqkpWifqEb4uwh1kQfpQwKeQMAsBHuakVvt</code>
+<p class=fine>Voluntary and non-refundable. Double-check address and network — crypto transfers cannot be reversed.</p></section>
+</main><footer>RigMath — free PC calculators. Estimates only; check manufacturer specs before buying parts.
+Sister site: <a href="https://igpu-playable.pages.dev/">iGPU Playable</a> — what runs on integrated graphics.</footer>
+</body></html>

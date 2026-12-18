@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game Download Time Calculator | RigMath</title>
+<meta name="description" content="How long will that 100 GB game actually take on your connection? Size + speed = honest download time.">
+<link rel="canonical" href="https://igpu-playable.pages.dev/rigmath/download-time-calculator.html">
+<meta property="og:title" content="Game Download Time Calculator | RigMath">
+<meta property="og:description" content="How long will that 100 GB game actually take on your connection? Size + speed = honest download time.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is Steam slower than my speed test?", "acceptedAnswer": {"@type": "Answer", "text": "Steam shows MB/s, speed tests show Mbps \u2014 divide by 8. Disk speed and server load also cap real downloads."}}, {"@type": "Question", "name": "Can I play while downloading?", "acceptedAnswer": {"@type": "Answer", "text": "Some games allow it after a partial download. Full performance usually needs the complete install."}}]}</script></head>
+<body><header><a class=logo href="./">Rig<span>Math</span></a>
+<nav><a href="./">All tools</a><a href="https://igpu-playable.pages.dev/">iGPU Playable</a><a href="#tip">Tip jar</a></nav></header>
+<main><h1>⬇️ Game Download Time Calculator</h1><p class=sub>How long will that 100 GB game actually take on your connection? Size + speed = honest download time.</p><section class=card>
+<label>Download size (GB)</label><input id=size type=number value=100 min=0.1 step=1>
+<label>Your speed (Mbps)</label><input id=speed type=number value=50 min=1>
+<div class=result id=out></div>
+<p>Quick reference at 50 Mbps: 10 GB ≈ 27 minutes, 50 GB ≈ 2.2 hours, 150 GB ≈ 6.7 hours. Real downloads run 10–20% slower than the headline speed, and game installs also need disk time to decompress.</p>
+<script>
+function calc(){let sec=+size.value*8000/ +speed.value*1.15;
+let h=Math.floor(sec/3600),m=Math.round(sec%3600/60);
+let done=new Date(Date.now()+sec*1000);
+out.innerHTML=`About <b>${h?h+" h ":""}${m} min</b><br>Finished around ${done.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})} (includes 15% real-world overhead)`}
+document.querySelectorAll('input').forEach(e=>e.oninput=calc);calc();
+</script></section><h2>Questions</h2><h3>Why is Steam slower than my speed test?</h3><p>Steam shows MB/s, speed tests show Mbps — divide by 8. Disk speed and server load also cap real downloads.</p><h3>Can I play while downloading?</h3><p>Some games allow it after a partial download. Full performance usually needs the complete install.</p><h2>More tools</h2><div class=grid><a class="card tool" href="psu-calculator.html"><h3>⚡ PSU Wattage Calculator</h3></a><a class="card tool" href="bottleneck-calculator.html"><h3>🧩 Bottleneck Calculator</h3></a><a class="card tool" href="sensitivity-converter.html"><h3>🎯 Mouse Sensitivity Converter</h3></a><a class="card tool" href="monitor-ppi-calculator.html"><h3>🖥️ Monitor PPI Calculator</h3></a><a class="card tool" href="pc-electricity-cost.html"><h3>🔌 PC Electricity Cost Calculator</h3></a><a class="card tool" href="fov-calculator.html"><h3>👁️ FOV Calculator</h3></a><a class="card tool" href="frame-time-calculator.html"><h3>🎞️ FPS to Frame Time Calculator</h3></a></div>
+<section class="card" id="tip" style="margin-top:32px"><h2>Tip jar</h2>
+<p>Free forever, no accounts, no tracking. Tips help keep the tools updated.</p>
+<p>EVM (ETH/Base/Polygon)</p><code>0xcD084896b867491C4099759044455B6613CadA8b</code>
+<p>Solana</p><code>F8seJkvW3dqkpWifqEb4uwh1kQfpQwKeQMAsBHuakVvt</code>
+<p class=fine>Voluntary and non-refundable. Double-check address and network — crypto transfers cannot be reversed.</p></section>
+</main><footer>RigMath — free PC calculators. Estimates only; check manufacturer specs before buying parts.
+Sister site: <a href="https://igpu-playable.pages.dev/">iGPU Playable</a> — what runs on integrated graphics.</footer>
+</body></html>

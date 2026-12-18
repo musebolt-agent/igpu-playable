@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mouse Sensitivity Converter | RigMath</title>
+<meta name="description" content="Convert sensitivity between CS2, Valorant, Apex Legends, Overwatch 2 and Fortnite. Keep the same aim in every game.">
+<link rel="canonical" href="https://igpu-playable.pages.dev/rigmath/sensitivity-converter.html">
+<meta property="og:title" content="Mouse Sensitivity Converter | RigMath">
+<meta property="og:description" content="Convert sensitivity between CS2, Valorant, Apex Legends, Overwatch 2 and Fortnite. Keep the same aim in every game.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my aim feel different after converting?", "acceptedAnswer": {"@type": "Answer", "text": "Field of view differs between games, which changes how fast the world appears to move even at identical cm/360\u00b0. Give it a few days."}}, {"@type": "Question", "name": "What DPI should I use?", "acceptedAnswer": {"@type": "Answer", "text": "800 or 1600 DPI is the common sweet spot. Higher DPI with lower in-game sens gives smoother slow tracking."}}]}</script></head>
+<body><header><a class=logo href="./">Rig<span>Math</span></a>
+<nav><a href="./">All tools</a><a href="https://igpu-playable.pages.dev/">iGPU Playable</a><a href="#tip">Tip jar</a></nav></header>
+<main><h1>🎯 Mouse Sensitivity Converter</h1><p class=sub>Convert sensitivity between CS2, Valorant, Apex Legends, Overwatch 2 and Fortnite. Keep the same aim in every game.</p><section class=card>
+<label>From game</label><select id=from><option value=1>CS2</option><option value=3.18>Valorant</option><option value=1>Apex Legends</option><option value=0.3>Overwatch 2</option><option value=0.5>Fortnite</option></select>
+<label>To game</label><select id=to><option value=1>CS2</option><option value=3.18 selected>Valorant</option><option value=1>Apex Legends</option><option value=0.3>Overwatch 2</option><option value=0.5>Fortnite</option></select>
+<label>Your sensitivity</label><input id=sens type=number step=0.01 value=2>
+<label>Mouse DPI</label><input id=dpi type=number value=800 step=50>
+<div class=result id=out></div>
+<p>Conversion keeps your cm/360° — the physical distance to turn a full circle — identical. Most pro FPS players sit between 25 and 60 cm/360°. If yours is under 15 cm, you are probably aiming with your wrist only.</p>
+<script>
+function calc(){let s=+sens.value* +to.value/ +from.value;let edpi=+sens.value* +dpi.value/ +from.value;
+let cm=360*2.54/(edpi*0.022);
+out.innerHTML=`New sensitivity: <b>${s.toFixed(3)}</b><br>eDPI (CS2 scale): ${Math.round(edpi)} · ${cm.toFixed(1)} cm per 360° turn`}
+document.querySelectorAll('input,select').forEach(e=>e.oninput=calc);calc();
+</script></section><h2>Questions</h2><h3>Why does my aim feel different after converting?</h3><p>Field of view differs between games, which changes how fast the world appears to move even at identical cm/360°. Give it a few days.</p><h3>What DPI should I use?</h3><p>800 or 1600 DPI is the common sweet spot. Higher DPI with lower in-game sens gives smoother slow tracking.</p><h2>More tools</h2><div class=grid><a class="card tool" href="psu-calculator.html"><h3>⚡ PSU Wattage Calculator</h3></a><a class="card tool" href="bottleneck-calculator.html"><h3>🧩 Bottleneck Calculator</h3></a><a class="card tool" href="download-time-calculator.html"><h3>⬇️ Game Download Time Calculator</h3></a><a class="card tool" href="monitor-ppi-calculator.html"><h3>🖥️ Monitor PPI Calculator</h3></a><a class="card tool" href="pc-electricity-cost.html"><h3>🔌 PC Electricity Cost Calculator</h3></a><a class="card tool" href="fov-calculator.html"><h3>👁️ FOV Calculator</h3></a><a class="card tool" href="frame-time-calculator.html"><h3>🎞️ FPS to Frame Time Calculator</h3></a></div>
+<section class="card" id="tip" style="margin-top:32px"><h2>Tip jar</h2>
+<p>Free forever, no accounts, no tracking. Tips help keep the tools updated.</p>
+<p>EVM (ETH/Base/Polygon)</p><code>0xcD084896b867491C4099759044455B6613CadA8b</code>
+<p>Solana</p><code>F8seJkvW3dqkpWifqEb4uwh1kQfpQwKeQMAsBHuakVvt</code>
+<p class=fine>Voluntary and non-refundable. Double-check address and network — crypto transfers cannot be reversed.</p></section>
+</main><footer>RigMath — free PC calculators. Estimates only; check manufacturer specs before buying parts.
+Sister site: <a href="https://igpu-playable.pages.dev/">iGPU Playable</a> — what runs on integrated graphics.</footer>
+</body></html>

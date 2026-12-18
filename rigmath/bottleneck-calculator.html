@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bottleneck Calculator | RigMath</title>
+<meta name="description" content="Is your CPU holding back your GPU (or the other way round)? A rough, honest estimate by tier and resolution.">
+<link rel="canonical" href="https://igpu-playable.pages.dev/rigmath/bottleneck-calculator.html">
+<meta property="og:title" content="Bottleneck Calculator | RigMath">
+<meta property="og:description" content="Is your CPU holding back your GPU (or the other way round)? A rough, honest estimate by tier and resolution.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What bottleneck percentage is acceptable?", "acceptedAnswer": {"@type": "Answer", "text": "Under about 10% is effectively balanced. 10\u201320% is fine if you already own the parts. Above that, upgrading the weaker part pays off."}}, {"@type": "Question", "name": "Does resolution change the bottleneck?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Higher resolution loads the GPU more, so a CPU limit at 1080p often disappears at 1440p or 4K."}}]}</script></head>
+<body><header><a class=logo href="./">Rig<span>Math</span></a>
+<nav><a href="./">All tools</a><a href="https://igpu-playable.pages.dev/">iGPU Playable</a><a href="#tip">Tip jar</a></nav></header>
+<main><h1>🧩 Bottleneck Calculator</h1><p class=sub>Is your CPU holding back your GPU (or the other way round)? A rough, honest estimate by tier and resolution.</p><section class=card>
+<label>CPU tier</label><select id=cpu><option value=35>Entry (Ryzen 3 / Core i3, older)</option><option value=55 selected>Mid (Ryzen 5 / Core i5)</option><option value=75>High (Ryzen 7 / Core i7)</option><option value=95>Flagship (Ryzen 9 / Core i9 / X3D)</option></select>
+<label>GPU tier</label><select id=gpu><option value=25>Integrated (Radeon 680M / Iris Xe)</option><option value=45>Entry (GTX 1650 / RX 6400)</option><option value=65 selected>Mid (RTX 4060 / RX 7600)</option><option value=85>High (RTX 4070 Ti / RX 7900 XT)</option><option value=100>Flagship (RTX 4090 / 5090)</option></select>
+<label>Resolution</label><select id=res><option value=0>1080p</option><option value=12>1440p</option><option value=25>4K</option></select>
+<div class=result id=out></div>
+<p class=fine>Honest note: real bottlenecks depend on the game, settings and frame-rate target. This is a tier-gap estimate, not a lab measurement. At 4K the GPU does most of the work; at 1080p high-refresh, the CPU matters far more.</p>
+<script>
+function calc(){let c=+cpu.value,g=+gpu.value+ +res.value,d=Math.abs(c-g);
+let pct=Math.min(45,Math.round(d*0.7));
+let who=c<g?"CPU":"GPU"; if(d<8)who="Neither — well balanced";
+out.innerHTML=`Estimated bottleneck: <b>${pct}%</b><br>${who==="Neither — well balanced"?who:"The "+who+" is likely the limiting part at these settings."}`}
+document.querySelectorAll('select').forEach(e=>e.oninput=calc);calc();
+</script></section><h2>Questions</h2><h3>What bottleneck percentage is acceptable?</h3><p>Under about 10% is effectively balanced. 10–20% is fine if you already own the parts. Above that, upgrading the weaker part pays off.</p><h3>Does resolution change the bottleneck?</h3><p>Yes. Higher resolution loads the GPU more, so a CPU limit at 1080p often disappears at 1440p or 4K.</p><h2>More tools</h2><div class=grid><a class="card tool" href="psu-calculator.html"><h3>⚡ PSU Wattage Calculator</h3></a><a class="card tool" href="sensitivity-converter.html"><h3>🎯 Mouse Sensitivity Converter</h3></a><a class="card tool" href="download-time-calculator.html"><h3>⬇️ Game Download Time Calculator</h3></a><a class="card tool" href="monitor-ppi-calculator.html"><h3>🖥️ Monitor PPI Calculator</h3></a><a class="card tool" href="pc-electricity-cost.html"><h3>🔌 PC Electricity Cost Calculator</h3></a><a class="card tool" href="fov-calculator.html"><h3>👁️ FOV Calculator</h3></a><a class="card tool" href="frame-time-calculator.html"><h3>🎞️ FPS to Frame Time Calculator</h3></a></div>
+<section class="card" id="tip" style="margin-top:32px"><h2>Tip jar</h2>
+<p>Free forever, no accounts, no tracking. Tips help keep the tools updated.</p>
+<p>EVM (ETH/Base/Polygon)</p><code>0xcD084896b867491C4099759044455B6613CadA8b</code>
+<p>Solana</p><code>F8seJkvW3dqkpWifqEb4uwh1kQfpQwKeQMAsBHuakVvt</code>
+<p class=fine>Voluntary and non-refundable. Double-check address and network — crypto transfers cannot be reversed.</p></section>
+</main><footer>RigMath — free PC calculators. Estimates only; check manufacturer specs before buying parts.
+Sister site: <a href="https://igpu-playable.pages.dev/">iGPU Playable</a> — what runs on integrated graphics.</footer>
+</body></html>
